@@ -1,0 +1,41 @@
+{% extends "calculator/base.html" %}
+
+{% block content %}
+
+    <h3>История операций (Последние 10)</h3>
+
+    {% if history_records %}
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="background-color: #e9ecef;">
+                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Время</th>
+                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Операция</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in history_records %}
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">
+                        {{ record.timestamp|date:"Y-m-d H:i:s" }}
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">
+                        {{ record.operation_str }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align: center; padding: 20px; border: 1px dashed #ccc;">История пуста.</p>
+    {% endif %}
+
+    <!-- Кнопка "Очистить историю" (Уровень 1) -->
+    <form method="post" action="{% url 'history' %}" style="text-align: center; margin-top: 30px;">
+        {% csrf_token %}
+        <input type="hidden" name="clear_history" value="true">
+        <button type="submit" style="background-color: #dc3545; color: white; width: auto; padding: 10px 20px;">
+            Очистить историю
+        </button>
+    </form>
+
+{% endblock %}

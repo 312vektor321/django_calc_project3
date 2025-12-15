@@ -1,0 +1,43 @@
+{% extends "calculator/base.html" %}
+
+{% block content %}
+
+    <h3>Калькулятор</h3>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if result is not None %}
+        <div class="result">
+            {% if last_op %}
+                {{ last_op }}
+            {% else %}
+                Результат: {{ result }}
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'calculate' %}">
+        {% csrf_token %}
+        
+        <label for="number1">Первое число:</label>
+        <input type="text" id="number1" name="number1" value="{{ last_num1 }}" required style="margin-bottom: 15px;">
+        
+        <label for="operation">Операция:</label>
+        <select id="operation" name="operation" required style="display: block; width: 100%; padding: 10px; margin-bottom: 15px;">
+            <option value="add" {% if last_operation == 'add' %}selected{% endif %}>Сложение (+)</option>
+            <option value="subtract" {% if last_operation == 'subtract' %}selected{% endif %}>Вычитание (-)</option>
+            <option value="multiply" {% if last_operation == 'multiply' %}selected{% endif %}>Умножение (*)</option>
+            <option value="divide" {% if last_operation == 'divide' %}selected{% endif %}>Деление (/)</option>
+            <option value="power" {% if last_operation == 'power' %}selected{% endif %}>Возведение в степень (^)</option>
+            <option value="sqrt" {% if last_operation == 'sqrt' %}selected{% endif %}>Квадратный корень (√)</option>
+        </select>
+
+        <label for="number2">Второе число (игнорируется для корня):</label>
+        <input type="text" id="number2" name="number2" value="{{ last_num2 }}" required style="margin-bottom: 25px;">
+        
+        <button type="submit">Вычислить</button>
+    </form>
+
+{% endblock %}
